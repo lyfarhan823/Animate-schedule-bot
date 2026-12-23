@@ -1,0 +1,36 @@
+services:
+  - type: worker
+    name: anime-schedule-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: anime-schedule-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Kolkata
+      - key: POST_HOUR
+        value: "9"
+      - key: POST_MINUTE
+        value: "0"
+      - key: SCHEDULE_URL
+        value: https://hindianimeszone.com/schedule.html
+      - key: DATABASE_PATH
+        value: /var/data/anime_schedule.db
+      - key: REQUEST_TIMEOUT
+        value: "30"
+      - key: SCRAPER_RETRIES
+        value: "3"
+      - key: STICKER_DELAY_SECONDS
+        value: "60"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: PYTHON_VERSION
+        value: "3.11.11"
